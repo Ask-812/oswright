@@ -39,7 +39,7 @@ it agrees with itself.
 ## Running things
 
 ```
-pytest tests/                        # 254 tests; desktop ones skip without a display
+pytest tests/                        # 259 tests; desktop ones skip without a display
 pytest tests/ -m "not e2e"           # unit tests only
 ruff check oswright tests benchmarks # lint
 python benchmarks/bench_tasks.py     # task success, opens real windows

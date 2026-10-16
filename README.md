@@ -53,7 +53,7 @@ the ones that did not come out in its favour.
 - **Adaptive waiting.** Waits for the screen to actually settle rather than sleeping a fixed 300 ms — 11.9 s saved over a 50-step task.
 - **Resolution cascade.** Element lookups stop at the cheapest method that works; repeat lookups cost ~0.05 ms.
 - **DPI-correct.** Coordinates are physical pixels everywhere, so clicks land correctly on scaled displays.
-- **Test suite.** 254 automated tests; the desktop-driving ones skip themselves when no display is available.
+- **Test suite.** 259 automated tests; the desktop-driving ones skip themselves when no display is available.
 
 ### Requirements
 
@@ -190,6 +190,17 @@ python -m oswright
 ```
 
 </details>
+
+### Agent skill
+
+[`skills/oswright/SKILL.md`](skills/oswright/SKILL.md) tells an agent when to
+reach for OSWright and which tools are the cheap ones. It follows the open
+[Agent Skills](https://agentskills.io) format. Copy the `skills/oswright` folder
+into your agent's skills directory — `~/.claude/skills/` for Claude Code, or the
+equivalent for your client.
+
+The skill sets `--observation-mode delta`. Without it, every action returns a
+full screenshot, which is the cost OSWright exists to avoid.
 
 ## Incremental perception
 
