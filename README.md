@@ -599,7 +599,7 @@ image yourself.
 <details>
 <summary><b>Accessibility / UI Automation (Windows)</b></summary>
 
-- **get_ui_tree** -- Get the accessibility tree of the focused window. Returns all interactive elements with names, types, positions. Deterministic and instant.
+- **get_ui_tree** -- Get the accessibility tree of the focused window. Returns all interactive elements with names, types, positions. On Windows a separate worker times out after five seconds (`uia_timeout`). An empty or pane-only tree includes a warning and retains any nodes. Try `screenshot` or `read_screen_text` when the tree is unusable.
   - Parameters: `window_title`, `max_depth`
   - Read-only: **true**
 
