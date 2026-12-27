@@ -1753,8 +1753,8 @@ def get_ui_tree(window_title: Optional[str] = None, max_depth: int = 8) -> str:
     """
     Get the accessibility tree of the focused window (or a specific window).
     Returns all interactive UI elements with their names, types, and positions.
-    This is deterministic and instant — much more reliable than OCR for apps
-    with proper accessibility support (most modern Windows apps).
+    If the tree times out, is empty or exposes only panes, try screenshot
+    or read_screen_text. The Windows worker has a five-second timeout.
 
     Windows only. Falls back gracefully on Linux/macOS.
 
@@ -1762,7 +1762,8 @@ def get_ui_tree(window_title: Optional[str] = None, max_depth: int = 8) -> str:
         window_title: Optional window title to inspect (default: focused window).
         max_depth: How deep to walk the UI tree (default: 8).
     """
-    from oswright.accessibility import find_all_elements, is_available
+    from oswright._tree_worker import inspect_tree
+    from oswright.accessibility import is_available
 
     if not is_available():
         return json.dumps({
@@ -1770,14 +1771,7 @@ def get_ui_tree(window_title: Optional[str] = None, max_depth: int = 8) -> str:
             "hint": "pip install uiautomation",
         })
 
-    elements = find_all_elements(window_title=window_title, max_depth=max_depth)
-    results = [el.to_dict() for el in elements]
-
-    return json.dumps({
-        "element_count": len(results),
-        "elements": results,
-        **({"window": window_title} if window_title else {"window": "focused"}),
-    })
+    return inspect_tree(window_title, max_depth)
 
 
 @mcp.tool(annotations=_INPUT)
